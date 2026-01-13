@@ -1,0 +1,120 @@
+# Виртуальное окружение Python
+venv/
+env/
+ENV/
+.venv/
+virtualenv/
+
+# Файлы с переменными окружения
+.env
+.env.local
+.env.*.local
+.env.production
+.env.development
+
+# Файлы с секретами
+secrets.json
+config.json
+keys.json
+*.key
+*.pem
+*.crt
+
+# Кэш Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# IDE и редакторы
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Логи и временные файлы
+*.log
+*.sqlite
+*.db
+*.cache
+*.pid
+*.pid.lock
+
+# Файлы, создаваемые во время анализа
+*.pkl
+*.pickle
+*.jsonl
+analysis_cache/
+
+# Файлы OpenRouter (если есть)
+openrouter_cache/
+model_cache/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# Операционные системы
+*.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+[Tt]humbs.db
+
+# PyCharm
+.idea/
+*.iws
+*.iml
+*.ipr
+
+# VS Code
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+*.code-workspace
+
+# Windows
+[Dd]esktop.ini
+$RECYCLE.BIN/
+
+# Linux
+*~
+
+# Образцы конфигурационных файлов (не игнорируем)
+!.env.example
+!config.example.json
+!requirements-example.txt
+
+# Документация
+docs/_build/
+# Windows
+Thumbs.db
+Desktop.ini
+*.lnk
+
+# Python на Windows
+pyvenv.cfg
