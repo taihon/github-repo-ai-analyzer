@@ -37,8 +37,8 @@ AI-агент для глубокого анализа GitHub репозитор
 
 ### 1. Клонирование репозитория
 ```bash
-git clone <ваш-репозиторий>
-cd github-ai-analyzer
+git clone taihon/github-repo-ai-analyzer
+cd github-repo-ai-analyzer
 ```
 
 ### 2. Создание виртуального окружения (рекомендуется)
