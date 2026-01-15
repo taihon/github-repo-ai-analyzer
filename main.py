@@ -18,8 +18,9 @@ class AdvancedGitHubAnalyzer:
             exit(1)
         
         self.api_url = "https://openrouter.ai/api/v1/chat/completions"
-        self.model = "qwen/qwen-2.5-vl-7b-instruct:free"
-        
+        #self.model = "qwen/qwen-2.5-vl-7b-instruct:free"
+        self.model = "deepseek/deepseek-r1-0528:free"
+
         # GitHub клиент
         github_token = os.getenv("GITHUB_TOKEN")
         if not github_token:
@@ -51,8 +52,8 @@ class AdvancedGitHubAnalyzer:
             'injection', 'overflow', 'bypass', 'backdoor', 'phishing', 'malware'
         ]
     
-    def _call_openrouter(self, messages: List[Dict]) -> str:
-        """Вызов OpenRouter API"""
+    """ def _call_openrouter(self, messages: List[Dict]) -> str:
+        ""Вызов OpenRouter API""
         headers = {
             "Authorization": f"Bearer {self.api_key}",
             "Content-Type": "application/json",
@@ -95,7 +96,67 @@ class AdvancedGitHubAnalyzer:
             return "❌ Таймаут при запросе к OpenRouter"
         except Exception as e:
             return f"❌ Ошибка подключения: {str(e)}"
-    
+     """
+    def _call_openrouter(self, messages: List[Dict]) -> str:
+        """Вызов OpenRouter API"""
+        headers = {
+            "Authorization": f"Bearer {self.api_key}",
+            "Content-Type": "application/json",
+            "HTTP-Referer": "https://github.com",
+            "X-Title": "GitHub Analyzer"
+        }
+        
+        payload = {
+            "model": self.model,
+            "messages": messages,
+            "temperature": 0.2,
+            "max_tokens": 2000,
+        }
+        
+        try:
+            response = requests.post(
+                self.api_url,
+                headers=headers,
+                json=payload,
+                timeout=60
+            )
+            
+            # Проверяем статус ответа
+            if response.status_code != 200:
+                error_msg = f"Ошибка API ({response.status_code}): "
+                try:
+                    error_data = response.json()
+                    error_msg += str(error_data)
+                except:
+                    error_msg += response.text[:200]
+                return f"❌ {error_msg}"
+            
+            # Парсим ответ
+            result = response.json()
+            
+            # Проверяем структуру ответа
+            if "choices" not in result:
+                return f"❌ Неожиданный формат ответа от OpenRouter: {result}"
+            
+            if not result["choices"]:
+                return "❌ Пустой ответ от модели"
+            
+            if "message" not in result["choices"][0]:
+                return f"❌ Отсутствует поле 'message' в ответе: {result}"
+            
+            if "content" not in result["choices"][0]["message"]:
+                return f"❌ Отсутствует поле 'content' в ответе: {result}"
+            
+            return result["choices"][0]["message"]["content"]
+            
+        except requests.exceptions.Timeout:
+            return "❌ Таймаут при запросе к OpenRouter"
+        except requests.exceptions.RequestException as e:
+            return f"❌ Ошибка сети: {str(e)}"
+        except json.JSONDecodeError as e:
+            return f"❌ Ошибка парсинга JSON: {str(e)}"
+        except Exception as e:
+            return f"❌ Неожиданная ошибка: {str(e)}"
     def _is_bot_commit(self, commit) -> bool:
         """Определяем, является ли коммит сделанным ботом"""
         if not hasattr(commit, 'author') or not commit.author:
